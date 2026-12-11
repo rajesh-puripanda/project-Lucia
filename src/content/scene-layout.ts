@@ -23,7 +23,7 @@ export const train = {
 };
 
 // Birds fly right to left: sprite 1-5 (2 is left out, it looks backwards), top y, width px, seconds to cross the screen, start point 0-1.
-type Bird = [sprite: number, top: number, width: number, seconds: number, start: number];
+export type Bird = [sprite: number, top: number, width: number, seconds: number, start: number];
 
 export const scene: { items: Item[]; birds: Bird[] } = {
   items: [
@@ -62,5 +62,6 @@ export const backdrop: { items: Item[]; birds: Bird[] } = {
     { name: "palm-right", h: 1250, left: 2040, bottom: H + 40 },
     { name: "rickshaw", h: 300, left: 1180, bottom: H - 10 },
   ],
-  birds: [[1, 300, 52, 54, 0.45], [4, 340, 46, 60, 0.52], [3, 270, 56, 50, 0.58], [5, 380, 44, 64, 0.9]],
+  // Five birds: the menu's feather hunt (src/features/birds) catches one letter per bird, spelling BUILD.
+  birds: [[1, 300, 52, 54, 0.45], [4, 340, 46, 60, 0.52], [3, 270, 56, 50, 0.58], [5, 380, 44, 64, 0.9], [3, 235, 50, 53, 0.3]],
 };

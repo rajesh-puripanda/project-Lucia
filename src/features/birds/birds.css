@@ -1,0 +1,192 @@
+/* The flock's feather hunt (src/features/birds). The birds themselves use the movement styles in
+   src/components/scene/living-scene.css, so here we only add the catch target, the feather tray and the letter. */
+
+.bird-egg { position: absolute; inset: 0; pointer-events: none; }
+
+/* The bird is a real button so the catch also works with the keyboard. The hit area is wider than the sprite,
+   because the painted bird is only a few dozen pixels across. */
+.bird-hit {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 0;
+  pointer-events: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter .18s ease;
+}
+.bird-hit::after { content: ""; position: absolute; inset: -55% -70%; }
+.bird-hit:hover, .bird-hit:focus-visible { filter: drop-shadow(0 0 7px rgb(255 210 74 / .85)); outline: none; }
+.bird-hit:focus-visible { border-radius: 50%; box-shadow: 0 0 0 2px rgb(255 243 220 / .8); }
+/* The menu backdrop is under the intro until it lands: no invisible targets over the opening. */
+.opening.done .bird-hit { pointer-events: auto; }
+
+/* A caught feather pops out of the bird and drifts up. */
+.bird-feather-pop {
+  position: absolute;
+  z-index: 7;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: bird-feather-pop .85s ease-out forwards;
+}
+.bird-feather-pop i {
+  display: block;
+  width: clamp(14px, 1.15vw, 22px);
+  aspect-ratio: 14 / 26;
+  border-radius: 62% 38% 58% 42% / 72% 64% 36% 28%;
+  background: linear-gradient(160deg, #ffe28a, #ff9ecb 68%, #ffd24a);
+  box-shadow: 0 0 12px rgb(255 210 74 / .75);
+  transform: rotate(18deg);
+}
+.bird-feather-pop b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #2a1746;
+  font: 800 clamp(7px, .62vw, 10px) / 1 var(--font-barlow);
+}
+@keyframes bird-feather-pop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.5) rotate(-18deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -165%) scale(1.15) rotate(22deg); }
+}
+
+/* The five feathers collect across the top of the menu (percentages of the scene art, like the birds). */
+.bird-tray {
+  position: absolute;
+  left: 50%;
+  top: 3.6%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px 7px;
+  border: 1px solid rgb(255 243 220 / .28);
+  background: rgb(16 7 34 / .62);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: bird-tray-in .45s cubic-bezier(.2, 1.3, .4, 1) both;
+}
+@keyframes bird-tray-in {
+  from { opacity: 0; transform: translate(-50%, -8%); }
+}
+.bird-tray-label {
+  color: rgb(255 243 220 / .78);
+  font: 700 clamp(6px, .5vw, 9px) / 1 var(--font-barlow);
+  letter-spacing: .2em;
+  white-space: nowrap;
+}
+.bird-feathers { display: flex; gap: clamp(4px, .45vw, 8px); }
+.bird-slot { position: relative; display: block; width: clamp(15px, 1.35vw, 24px); aspect-ratio: 14 / 26; transform: rotate(13deg); }
+.bird-slot .bird-feather {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgb(255 243 220 / .4);
+  border-radius: 62% 38% 58% 42% / 72% 64% 36% 28%;
+  background: rgb(0 0 0 / .2);
+  opacity: .55;
+  transition: opacity .25s, background .25s, border-color .25s, box-shadow .25s;
+}
+.bird-slot b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #2a1746;
+  font: 800 clamp(8px, .7vw, 11px) / 1 var(--font-barlow);
+  transform: rotate(-13deg);
+  opacity: 0;
+}
+.bird-slot.is-on .bird-feather {
+  border: 1px solid #ffd24a;
+  background: linear-gradient(160deg, #ffe28a, #ff9ecb 68%, #ffd24a);
+  box-shadow: 0 0 10px rgb(255 210 74 / .65);
+  opacity: 1;
+}
+.bird-slot.is-on b { opacity: 1; }
+.bird-tray.is-complete { border-color: rgb(255 210 74 / .8); box-shadow: 0 0 18px rgb(255 210 74 / .25); }
+.bird-tray.is-complete .bird-tray-label { color: var(--yellow); }
+
+/* The shared envelope, floating under the finished word. */
+.bird-egg .bird-letter {
+  position: absolute;
+  z-index: 7;
+  pointer-events: auto;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 12px rgb(255 210 74 / .45));
+}
+
+/* The letter the flock leaves behind. It is a normal menu scene (LetterReveal + .info-scene). */
+.bird-letter-page h2 { font-size: clamp(54px, 9vw, 104px); letter-spacing: .05em; }
+.bird-note { position: relative; padding-right: 120px; }
+.bird-note-stamp {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  border: 3px double var(--pink);
+  color: var(--pink);
+  transform: rotate(7deg);
+  font: 700 11px / 1.25 var(--font-barlow);
+  letter-spacing: .12em;
+  text-align: center;
+  opacity: .85;
+  pointer-events: none;
+}
+.bird-word { display: flex; align-items: center; gap: clamp(6px, .8vw, 12px); flex-wrap: wrap; margin-top: 22px; }
+.bird-word-letter { position: relative; display: block; width: clamp(30px, 3vw, 46px); aspect-ratio: 14 / 26; transform: rotate(12deg); }
+.bird-word-letter .bird-feather {
+  position: absolute;
+  inset: 0;
+  border-radius: 62% 38% 58% 42% / 72% 64% 36% 28%;
+  background: linear-gradient(160deg, #ffe28a, #ff9ecb 68%, #ffd24a);
+  box-shadow: 0 0 14px rgb(255 210 74 / .45);
+}
+.bird-word-letter b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #2a1746;
+  font: 800 clamp(14px, 1.5vw, 22px) / 1 var(--font-barlow);
+  transform: rotate(-12deg);
+}
+.bird-note-foot {
+  margin: 22px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgb(255 243 220 / .2);
+  color: rgb(255 243 220 / .65);
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .bird-note { padding-right: 22px; }
+  .bird-note-stamp {
+    position: static;
+    display: inline-block;
+    width: auto;
+    height: auto;
+    margin: 0 0 14px;
+    padding: 5px 8px;
+    border-width: 2px;
+    transform: none;
+  }
+  .bird-note-stamp br { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bird-feather-pop, .bird-tray, .bird-tray.is-complete { animation: none; }
+  .bird-hit { transition: none; }
+}
