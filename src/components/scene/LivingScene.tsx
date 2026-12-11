@@ -18,7 +18,7 @@ const trainH = art.train[1] * k, win = train.window, winW = win.right - win.left
 export type LayerSlot = (img: ReactElement<{ src: string }>, box: CSSProperties) => ReactNode;
 
 // The scene stacked from the layers in src/content/scene-layout.ts, plus the moving train and birds, all in % of the 2560x1440 art box.
-export function LivingScene({ variant, slots, children }: { variant: "scene" | "backdrop"; slots?: Record<string, LayerSlot>; children?: ReactNode }) {
+export function LivingScene({ variant, slots, birdsSlot, children }: { variant: "scene" | "backdrop"; slots?: Record<string, LayerSlot>; birdsSlot?: ReactNode; children?: ReactNode }) {
   const { items, birds } = layout[variant];
   return (
     <div className="living" aria-hidden="true">
@@ -39,6 +39,7 @@ export function LivingScene({ variant, slots, children }: { variant: "scene" | "
             );
           }
           if (item === "birds") {
+            if (birdsSlot) return <Fragment key={i}>{birdsSlot}</Fragment>;
             return birds.map(([sprite, top, width, dur, phase], j) => (
               <div key={`${i}-${j}`} className="living-bird"
                 style={{ top: pct(top, H), "--dur": `${dur}s`, "--delay": `${-dur * phase}s`, "--start": `${phase * 120 - 10}%`, "--bob": `${(dur / 13).toFixed(2)}s`, "--flap": `${(1.6 + (j % 3) * 0.35).toFixed(2)}s` } as Vars}>

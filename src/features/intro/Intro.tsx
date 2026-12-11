@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { LivingScene } from "@/components/scene/LivingScene";
 import { TrainEgg } from "@/features/train/TrainEgg";
+import { BridgeEgg } from "@/features/bridge/BridgeEgg";
 import "./intro.css";
 
 // Scroll timeline ported from gta6.bsdesign (anime.js onScroll): keyframes spread evenly over [start, end] in vh, out(2) ease per segment.
@@ -73,7 +74,9 @@ export function Intro({ children }: { children: ReactNode }) {
         <div className="opening-ground" ref={ground} />
         <div className="opening-mask" ref={mask}>
           <div className="opening-bg" ref={bg}>
-            <LivingScene variant="scene">
+            <LivingScene variant="scene" slots={{
+              bridge: (img, box) => <BridgeEgg img={img} box={box} />,
+            }}>
               <TrainEgg />
             </LivingScene>
             <div className="opening-overlay" ref={overlay} />
